@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MinhaPrimeiraAPII.Entidades;
+using MinhaPrimeiraAPII.Services;
 
 namespace MinhaPrimeiraAPII.Controllers
 {
@@ -6,20 +8,10 @@ namespace MinhaPrimeiraAPII.Controllers
     [Route("api/[controller]")]
     public class AlunoController : ControllerBase
     {
-        [HttpGet("BoaNoite")]
-        public string Saudacao()
+        [HttpGet("Listar")]
+        public List<Aluno> Listar()
         {
-            return "Boa noite turma";
-        }
-        [HttpGet("BomDia")]
-        public string Tarde()
-        {
-            return "Boa noite turma";
-        }
-        [HttpGet("BoaTarde")]
-        public string Noite()
-        {
-            return "Boa noite turma";
+            return AlunoService.Alunos;
         }
     }
 }
