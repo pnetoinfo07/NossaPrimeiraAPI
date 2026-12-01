@@ -14,15 +14,15 @@ namespace MinhaPrimeiraAPII.Controllers
             return ProdutoService.Produtos;
         }
         [HttpPost("New")]
-        public string Adicionar(string descricao)
+        public string Adicionar(Produto produto)
         {
-            ProdutoService.Adicionar(descricao);
+            ProdutoService.Adicionar(produto);
             return "Produto adicionado com sucesso";
         }
         [HttpDelete("Delete")]
-        public string Remover(string nome)
+        public string Remover(int id)
         {
-            ProdutoService.Remover(nome);
+            ProdutoService.Remover(id);
             return "Produto removido com sucesso";
         }
     }
