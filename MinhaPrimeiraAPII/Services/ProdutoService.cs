@@ -19,5 +19,28 @@ namespace MinhaPrimeiraAPII.Services
             Produto p = Produtos.Find(produto => produto.Id == id);
             Produtos.Remove(p);
         }
+        public static Produto BuscarPorId(int id)
+        {
+            foreach (Produto p in Produtos)
+            {
+                if(p.Id == id)
+                {
+                    return p;
+                }
+            }
+            return null;
+        }
+        public static bool Editar(int id, Produto novoProduto)
+        {
+            Produto produto = BuscarPorId(id); 
+            if(produto == null)
+            {
+                return false;
+            }
+            produto.Nome = novoProduto.Nome;
+            produto.Preco = novoProduto.Preco;
+            return true;
+        }
     }
 }
+
